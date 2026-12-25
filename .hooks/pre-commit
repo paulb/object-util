@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+files=()
+while IFS= read -r -d '' file; do
+  files+=("$file")
+done < <(git diff --cached --name-only --diff-filter=ACMR -z -- '*.py' '*.pyi')
+
+# Nothing to format
+[ ${#files[@]} -eq 0 ] && exit 0
+
+# Re-adding a partially staged file would commit the unstaged changes too
+if ! git diff --quiet -- "${files[@]}"; then
+  echo "pre-commit: these files have unstaged changes; stage or stash them:" >&2
+  git diff --name-only -- "${files[@]}" >&2
+  exit 1
+fi
+
+black -- "${files[@]}"
+git add -- "${files[@]}"
+

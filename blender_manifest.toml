@@ -1,0 +1,10 @@
+schema_version = "1.0.0"
+id = "object_util"
+version = "0.1.0"
+name = "Object Util"
+tagline = "A collection of object utilities"
+maintainer = "Paul Barrett <unknown.unit@gmail.com>"
+type = "add-on"
+license = ["SPDX:GPL-3.0-or-later"]
+blender_version_min = "5.3.0"
+tags = ["Object"]

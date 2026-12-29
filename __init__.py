@@ -6,6 +6,7 @@ import bpy
 
 
 from actions.object_zplane_zero import *
+from actions.object_local_orientation import *
 
 
 addon_keymaps = []
@@ -29,6 +30,8 @@ def register():
         return
 
     km, kmi = ObjectZplaneZero.register_key_command
+    addon_keymaps.append((km, kmi))
+    km, kmi = ObjectLocalOrientation.register_key_command
     addon_keymaps.append((km, kmi))
 
 

@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "object_util"
-version = "0.1.0"
+version = "0.1.1"
 name = "Object Util"
 tagline = "A collection of object utilities"
 maintainer = "Paul Barrett <unknown.unit@gmail.com>"

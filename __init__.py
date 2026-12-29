@@ -6,7 +6,6 @@ import bpy
 
 
 from actions.object_zplane_zero import *
-from actions.object_local_orientation import *
 
 
 addon_keymaps = []

@@ -7,7 +7,7 @@ class ObjectZplaneZero(bpy.types.Operator):
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context):
-        selected = list(bpy.context.selected_objects)
+        selected = list(context.selected_objects)
         mesh_objects = [obj for obj in selected if obj.type == "MESH"]
 
         if not mesh_objects:

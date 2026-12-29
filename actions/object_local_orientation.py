@@ -39,9 +39,10 @@ class ObjectLocalOrientation(bpy.types.Operator):
             child.matrix_world = matrix
 
 
-    for obj in bpy.context.selected_objects:
-        if obj.type == 'MESH' and obj.data.polygons:
-            align_axes_to_card(obj)
+    def execute(self, context):
+        for obj in bpy.context.selected_objects:
+            if obj.type == 'MESH' and obj.data.polygons:
+                align_axes_to_card(obj)
 
 
     @staticmethod

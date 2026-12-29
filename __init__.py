@@ -6,9 +6,20 @@ import bpy
 
 
 from actions.object_zplane_zero import *
+from actions.object_local_orientation import *
 
 
 addon_keymaps = []
+
+
+def clear_keymap():
+    operator_ids = {
+        ObjectZplaneZero.bl_idname,
+    }
+    for km in kc.keymaps:
+        for kmi in list(km.keymap_items):
+            if kmi.idname in operator_ids:
+                km.keymap_items.remove(kmi)
 
 
 def register():
@@ -18,17 +29,7 @@ def register():
     if kc is None:
         return
 
-    operator_ids = {
-        ObjectZplaneZero.bl_idname,
-    }
-
-    for km in kc.keymaps:
-        for kmi in list(km.keymap_items):
-            if kmi.idname in operator_ids:
-                km.keymap_items.remove(kmi)
-
-    km = kc.keymaps.new(name="Object Mode", space_type="EMPTY")
-    kmi = km.keymap_items.new(ObjectZplaneZero.bl_idname, "L", "PRESS")
+    km, kmi = ObjectZplaneZero.register_key_command
     addon_keymaps.append((km, kmi))
 
 

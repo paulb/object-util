@@ -65,3 +65,11 @@ class ObjectZplaneZero(bpy.types.Operator):
         )
 
         return {"FINISHED"}
+
+
+    @staticmethod
+    def register_key_command():
+        km = kc.keymaps.new(name="Object Mode", space_type="EMPTY")
+        kmi = km.keymap_items.new(ObjectZplaneZero.bl_idname, "L", "PRESS")
+
+        return km, kmi

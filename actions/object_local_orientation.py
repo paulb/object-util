@@ -43,6 +43,8 @@ class ObjectLocalOrientation(bpy.types.Operator):
             if obj.type == "MESH" and obj.data.polygons:
                 align_axes_to_object(obj)
 
+        bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="MEDIAN")
+
         return {"FINISHED"}
 
     @staticmethod

@@ -34,18 +34,16 @@ class ObjectLocalOrientation(bpy.types.Operator):
         mesh.transform(new.inverted() @ old, shape_keys=True)
         mesh.update()
         obj.matrix_world = new
-        bpy.context.view_layer.update()
+        context.view_layer.update()
         for child, matrix in children:
             child.matrix_world = matrix
 
-
     def execute(self, context):
         for obj in context.selected_objects:
-            if obj.type == 'MESH' and obj.data.polygons:
+            if obj.type == "MESH" and obj.data.polygons:
                 align_axes_to_object(obj)
 
         return {"FINISHED"}
-
 
     @staticmethod
     def register_key_command():

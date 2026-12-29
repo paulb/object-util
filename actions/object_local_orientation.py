@@ -3,7 +3,7 @@ from mathutils import Matrix
 
 
 class ObjectLocalOrientation(bpy.types.Operator):
-    def align_axes_to_card(obj):
+    def align_axes_to_object(obj):
         mesh = obj.data
         old = obj.matrix_world.copy()
         points = [old @ v.co for v in mesh.vertices]
@@ -40,9 +40,11 @@ class ObjectLocalOrientation(bpy.types.Operator):
 
 
     def execute(self, context):
-        for obj in bpy.context.selected_objects:
+        for obj in context.selected_objects:
             if obj.type == 'MESH' and obj.data.polygons:
-                align_axes_to_card(obj)
+                align_axes_to_object(obj)
+
+        return {"FINISHED"}
 
 
     @staticmethod
